@@ -10,5 +10,9 @@ Two independent Windows-first Rust workspaces share one capture engine. FastShot
 - [Known issues](docs/known-issues.md)
 - [Benchmarks](docs/benchmarks.md)
 
+## License
+
+FastShot's original source code and project materials are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Personal and other noncommercial use, including modification for noncommercial purposes, is permitted by its terms. Commercial use is not permitted without separate permission from the copyright holder. Third-party components remain under their own licenses; see their respective notices.
+
 The implementation is in development. Consult the verification report before relying on recording, window capture, HDR, or performance targets.
 

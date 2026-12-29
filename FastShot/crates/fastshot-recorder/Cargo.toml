@@ -2,6 +2,7 @@
 name = "fastshot-recorder"
 version = "0.1.0"
 edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
 
 [dependencies]
 fastshot-capture-core = { path = "../fastshot-capture-core" }
