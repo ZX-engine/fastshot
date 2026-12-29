@@ -1,0 +1,30 @@
+[workspace]
+members = ["crates/fastshot-capture-core", "crates/fastshot-image", "crates/fastshot-recorder"]
+resolver = "2"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
+
+[package]
+name = "fastshot"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+cosmic-text = "0.12"
+fastshot-capture-core = { path = "crates/fastshot-capture-core" }
+fastshot-image = { path = "crates/fastshot-image" }
+fastshot-recorder = { path = "crates/fastshot-recorder" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+arboard = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_Graphics_Gdi", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_Dxgi_Common"] }
+

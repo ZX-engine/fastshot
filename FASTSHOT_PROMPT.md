@@ -1,0 +1,10 @@
+# FastShot Universal Requirements (Overrides Conflicting Rules)
+
+FastShot must run well on any Windows 10/11 x64 PC. The development machine (i7-2620M, Intel HD 3000, 1366x768, build 19045) is only the minimum baseline, not the target.
+
+1. **No hardcoded hardware:** No fixed resolution, feature level, encoder, or user path. Detect capabilities at runtime, pick the best working option, fall back automatically on failure, and re-detect after display or driver changes.
+2. **Capture:** GPU path (DXGI Desktop Duplication, or WGC where it is better and borderless capture is actually granted, as on Windows 11 build 20348+), then GDI `BitBlt`. Create the D3D11 device on the adapter that owns the monitor (hybrid-GPU laptops). Support multiple monitors, mixed DPI, rotation, 1440p/4K, and HDR (`R16G16B16A16_FLOAT` tone-mapped to sRGB so screenshots are not washed out).
+3. **Recording:** Hardware H.264 through Media Foundation (Intel, NVIDIA, AMD), with frames kept on the GPU where possible; otherwise software H.264. Offer 60 FPS, higher resolutions, and HEVC only where a quick benchmark on that PC passes. H.264 stays the default.
+4. **Portability:** Single portable exe with the C runtime linked statically; settings in `%APPDATA%\FastShot\settings.json`; logs in `%LOCALAPPDATA%\FastShot\fastshot.log`.
+5. **FastShot-AI:** Separate exe sharing only `fastshot-capture-core` (and image encoding). Keep the capture session and buffers warm after the first request, release them when idle, keep only the latest frame, support region and window capture with a `max_edge` option, and return `"unchanged"` instead of resending an identical image when the caller requests it. Target on baseline PC: P95 < 100 ms per screenshot call. Report measured numbers.
+6. **Testing:** Provide a `--diag` command that prints detected capabilities and chosen backends, plus flags that force each fallback (e.g. `--force-gdi`, `--force-sw-encoder`). Never claim a hardware path works unless it was run on real hardware; list untested paths explicitly.

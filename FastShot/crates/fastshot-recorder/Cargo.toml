@@ -1,0 +1,25 @@
+[package]
+name = "fastshot-recorder"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fastshot-capture-core = { path = "../fastshot-capture-core" }
+fastshot-image = { path = "../fastshot-image" }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+anyhow = "1"
+windows = { version = "0.62.2", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+] }
+
+[features]
+default = ["mf-probe"]
+mf-probe = ["dep:windows"]
+
+[[example]]
+name = "encoder_probe"
+required-features = ["mf-probe"]
